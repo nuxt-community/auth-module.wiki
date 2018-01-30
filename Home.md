@@ -1,0 +1,2 @@
+# Nuxt - Auth Module Documentation
+
