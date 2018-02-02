@@ -1,14 +1,16 @@
-
 # From 3.x to 4.x
-4.x release introduce some new features but also includes breaking changes, this guide will allow you to easily upgrade from 3.x to 4.x
+4.x is a new rewrite of Auth module. This release introduces some new features but also includes breaking changes with both usage and options, this guide will allow you to easily upgrade from 3.x to 4.x
 
 ## Behavioural changes
- - The module now watches any changes from `auth/loggedIn` getter and automatically redirects users on login and logout.
+ - The module now watches any changes from `loggedIn` and automatically redirects users on login and logout.
 
-**NOTE :** *User will be redirected using `notLoggedIn` and `loggedIn` from `redirect` options*
+**NOTE :** *User will be redirected using `login` and `home` from `redirect` options*
 
 ### Migration example
+Any store actions should be replaced with new global `$auth` instance. The best reference is official Docs for new usage.
+
 If you were using promise acceptance to redirect users after login and logout like this:
+
 ```js
 // Login example
 store.dispatch('auth/login', {
@@ -22,17 +24,30 @@ store.dispatch('auth/login', {
 store.dispatch('auth/logout').then(() => this.$router.replace('/login'))
 ```
 
-You can now remove `this.$router.replace` from your promise acceptance.
+Now toy can do this:
+
+```js
+// Login example
+this.$auth.login({
+  data: {
+    username: 'your_username',
+    password: 'your_password'
+  }
+})
+
+// Logout example
+this.$auth.logout()
+```
+
+
 ## Middleware changes
  - `auth` middleware  now manages both authenticated and unauthenticated user redirection
- - `no-auth` middleware have been removed and merged into `auth` middleware
- - In order to manage `auth` middleware redirection behaviour, new options have been added to `redirect` configuration:
-	 - **guest (Boolean)** - **Enable or disable unauthenticated middleware redirection**. *(default: true)*
-	- **user (Boolean)** - **Enable or disable authenticated middleware redirection**. *(default: true)*
+ - `no-auth` middleware have been **removed** and merged into `auth` middleware
 
 ### Migration example
 
 #### Authenticated and unauthenticated redirection
+
 If you were using the following configuration in 3.x :
 ```js
 // nuxt.config.js
@@ -53,6 +68,7 @@ router: {
   ]
 }
 ```
+
 #### Unauthenticated redirection only
 If you were using the following configuration in 3.x :
 ```js
@@ -69,7 +85,7 @@ This is the corresponding configuration in 4.x :
 // nuxt.config.js
 auth: {
   redirect: {
-    user: false
+    login: false
   }
 },
 router: {
