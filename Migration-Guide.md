@@ -24,7 +24,7 @@ store.dispatch('auth/login', {
 store.dispatch('auth/logout').then(() => this.$router.replace('/login'))
 ```
 
-Now toy can do this:
+Now you can do this:
 
 ```js
 // Login example
@@ -109,7 +109,7 @@ This is the corresponding configuration in 4.x :
 // nuxt.config.js
 auth: {
   redirect: {
-    guest: false
+    home: false
   }
 },
 router: {
